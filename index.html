@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#030407">
+<meta name="description" content="TERRA — настольный глобус-часы из дымчатого стекла и бронзы. Вращайте Землю, выбирайте город и следите за рассветом.">
+<title>TERRA — Время в масштабе планеты</title>
+<link rel="icon" href="star.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="assets/earth.js"></script>
+<script defer src="assets/cities.js"></script>
+<script defer src="earth.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header>
+ <a href="#top" class="brand" aria-label="TERRA, в начало"><img src="star.svg" alt="">TERRA</a>
+ <nav id="nav"><a href="#globe">Глобус</a><a href="#how">Как это работает</a><a href="#details">Материалы</a><a href="#time">Время для звонка</a></nav>
+ <a class="outline" href="#gift">Купить <span>↗</span></a>
+ <button id="menu" aria-controls="nav" aria-label="Меню" aria-expanded="false"><i></i><i></i></button>
+</header>
+<main>
+<section class="story" id="top">
+ <div class="stage">
+  <img class="desk" src="assets/desk.webp?v=4" alt="Стол из тёмного дерева и бронзовая подставка">
+  <div class="world" id="mainWorld" tabindex="0" role="group" aria-label="Вращайте глобус мышью, пальцем по горизонтали или клавишами со стрелками">
+   <canvas></canvas><svg class="route" viewBox="-1 -1 2 2" aria-hidden="true"><path/></svg><div class="pins"></div>
+  </div>
+  <div class="intro">
+   <h1>Время <em>в масштабе <br>планеты.</em></h1>
+   <p>Настольный глобус-часы для тех, кого разделяют часовые пояса.</p>
+   <div class="pair heroPair" hidden></div>
+   <div class="introButtons"><button class="action choose"><span id="verb">Выбрать города</span> <span>+</span></button>
+   <button class="restore" hidden>Сбросить</button></div>
+  </div>
+  <div class="hints">
+   <a href="#globe"><span>↓</span> Листайте вниз</a>
+   <span><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17V7a2 2 0 0 1 4 0v8V4a2 2 0 0 1 4 0v11V6a2 2 0 0 1 4 0v10-6a2 2 0 0 1 4 0v9q0 10-9 10-5 0-8-5l-5-8q0-4 4-1l2 2"/></svg> Вращайте глобус</span>
+  </div>
+  <button id="otherSide" hidden></button>
+  <div class="reveal">
+   <div class="eyebrow">Глобус-часы</div>
+   <h2>TERRA</h2>
+   <p>Дымчатое стекло и бронза</p>
+   <div class="price">$349</div>
+   <button class="action buy">Купить <span>↗</span></button>
+  </div>
+ </div>
+ <div id="globe"></div>
+</section>
+<section id="how">
+ <div class="howText">
+  <div class="eyebrow">Концепт TERRA</div>
+  <h2>Два города. <em>Один взгляд.</em></h2>
+  <ol>
+   <li><h3>Выберите города</h3>В приложении на телефоне выберите свой город и город собеседника. Для разговора с друзьями и для встречи с командой можно выбрать разные пары.</li>
+   <li><h3>Посмотрите на глобус</h3>Под стеклом загораются две точки. Рядом с каждой видно местное время, а по освещению понятно, где уже наступило утро.</li>
+   <li><h3>Когда лучше позвонить?</h3>Золотая полоска на шкале показывает, когда в обоих городах уже 9 утра, но ещё нет 9 вечера. Нажмите «Подобрать время», чтобы увидеть ближайший вариант для звонка.</li>
+  </ol>
+  <a class="textLink" id="howCall" href="#time">Подобрать время <span>↓</span></a>
+ </div>
+ <div class="device">
+  <div class="phone">
+   <div class="brand"><img src="star.svg" alt="">TERRA</div>
+   <div class="phoneList"></div>
+   <div class="phoneCall"><span>Время для звонка</span><div class="phoneBand" aria-hidden="true"></div><span id="phoneExample"></span></div>
+   <button class="outline choose">Изменить города</button>
+  </div>
+  <small>Концепт приложения</small>
+ </div>
+</section>
+<section id="details">
+ <div class="detailStage">
+ <div class="photos">
+  <img class="on" src="assets/bronze.webp" alt="Тёплая бронза подставки">
+  <img loading="lazy" src="assets/glass.webp" alt="Голубое свечение по краю стекла">
+  <img loading="lazy" src="assets/lights.webp" alt="Огни городов под стеклом">
+ </div>
+ <div class="copy">
+  <div class="eyebrow">Свет, стекло и бронза</div>
+  <h2 id="material">Тепло <em>металла</em></h2>
+  <p id="caption" aria-live="polite">Тёплый блеск шлифованной бронзы.</p>
+  <div class="controls"><span><b id="num">01</b> / 03</span>
+   <button class="round" id="back" aria-label="Предыдущий кадр">←</button>
+   <button class="round" id="next" aria-label="Следующий кадр">→</button>
+  </div>
+ </div>
+ </div>
+</section>
+<section id="time">
+ <div class="world" id="demoWorld" tabindex="0" role="group" aria-label="Вращайте глобус стрелками или перетаскиванием"><canvas></canvas><svg class="route" viewBox="-1 -1 2 2" aria-hidden="true"><path/></svg><div class="pins"></div></div>
+ <div class="copy">
+  <h2>Один мир. <em>Разное время.</em></h2>
+  <div class="planner">
+   <div class="tools"><button class="textLink choose">Изменить города</button></div>
+   <div class="pair plannerPair"></div>
+   <label id="scaleTitle" for="hours"></label>
+   <div class="scale"><input id="hours" aria-describedby="goldKey" type="range" min="0" step="1"></div>
+   <div id="marks" aria-hidden="true"></div>
+   <div class="key" id="goldKey">Золотым отмечены часы, когда в обоих городах с 09:00 до 21:00.</div>
+   <output for="hours"></output>
+   <div class="planButtons"><button class="action" id="slot">Подобрать время</button><button id="now">Сейчас</button></div>
+  </div>
+ </div>
+</section>
+<section id="gift">
+ <img loading="lazy" class="pack" src="assets/gift.webp" alt="Глобус-часы TERRA и подарочная коробка с золотой звездой">
+ <div class="copy">
+  <h2>Между вами — <em>всего несколько часов.</em></h2>
+  <p id="giftMessage">Подарите TERRA тому, с кем хочется говорить чаще.</p><div class="giftPair"></div><div class="price">$349</div>
+  <button class="action buy">Купить <span>↗</span></button>
+ </div>
+</section>
+</main>
+<footer>
+ <a href="#top" class="brand"><img src="star.svg" alt="">TERRA</a>
+ <button id="about">О проекте</button>
+ <a href="#top">Наверх ↑</a>
+</footer>
+<dialog id="finder" aria-labelledby="findTitle">
+ <button class="close" aria-label="Закрыть">×</button>
+ <h2 id="findTitle">Ваши города</h2>
+ <div class="fields">
+  <label>Мой город<input type="search" autocomplete="off" placeholder="Найти город" id="city0" autofocus></label>
+  <button id="swap" aria-label="Поменять местами">⇄</button>
+  <label>Второй город<input type="search" autocomplete="off" placeholder="Найти город" id="city1"></label>
+ </div>
+ <div class="results"></div>
+ <div id="findNote" role="status"></div>
+ <button id="confirm" class="action">Показать на глобусе <span>↗</span></button>
+ <small>Ищите на русском или латинице. Выбор сохраняется в этом браузере.</small>
+</dialog>
+<dialog id="checkout" aria-labelledby="orderTitle">
+ <button class="close" aria-label="Закрыть">×</button>
+ <div class="eyebrow">Демо-заказ</div><h2 id="orderTitle">Глобус-часы TERRA</h2>
+ <img src="assets/gift.webp" alt="TERRA в подарочной упаковке">
+ <div class="line currencyLine">
+  <label for="currency">Валюта</label>
+  <select id="currency">
+   <option value="USD">USD · Доллар США</option>
+   <option value="EUR">EUR · Евро</option>
+   <option value="RUB">RUB · Рубль</option>
+   <option value="KZT">KZT · Тенге</option>
+   <option value="BYN">BYN · Белорусский рубль</option>
+   <option value="GBP">GBP · Фунт стерлингов</option>
+   <option value="AED">AED · Дирхам ОАЭ</option>
+   <option value="CNY">CNY · Юань</option>
+  </select>
+ </div>
+ <div class="line"><span>Количество</span><button class="round" id="minus" aria-label="Уменьшить количество">−</button><b id="qty">1</b><button class="round" id="plus" aria-label="Увеличить количество">+</button></div>
+ <div class="line totalLine" aria-live="polite"><div>Итого<small id="originalPrice"></small></div><strong id="total">$349</strong></div>
+ <small id="rateInfo" hidden>Примерная сумма по <a href="https://www.cbr.ru/currency_base/daily/?UniDbQuery.Posted=True&amp;UniDbQuery.To=12.12.2026" target="_blank" rel="noopener noreferrer">курсу Банка России на 12.12.2026</a>.</small>
+ <p>Демонстрация оформления. Данные не отправляются, оплата не списывается.</p>
+ <button class="action" id="finish">Завершить демонстрацию</button>
+</dialog>
+<dialog id="info" aria-labelledby="infoTitle">
+ <button class="close" aria-label="Закрыть">×</button>
+ <h2 id="infoTitle">О проекте</h2>
+ <p>TERRA — концепт настольных часов. На сайте можно вращать Землю и выбирать города. Возможности физической модели пока не утверждены.</p>
+ <p>На первом экране показано текущее время. В сцене «Один мир. Разное время.» можно подобрать время для звонка по местным часам первого города. Золотая полоса показывает, когда в обоих городах с 09:00 до 21:00 по местному времени. Облачность и огни городов иллюстративны.</p>
+ <p>Города и часовые пояса — <a href="https://www.geonames.org/export/">GeoNames</a>, выборка и перевод названий. Карты дня, ночи и облаков — <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a>, изменены размер, формат и освещение. Лицензия <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+</dialog>
+<noscript>Для вращения глобуса и просмотра времени включите JavaScript.</noscript>
+</body>
+</html>
